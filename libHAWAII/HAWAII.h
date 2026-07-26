@@ -42,8 +42,16 @@ void HAW_INFERENCE(HAW_NETWORK *net){
 	int i;
 //	_DBGUART("L : %d\r\n",net->FOOTPRINT);
 	for(i = net->FOOTPRINT ; i < net->TOTAL_LAYERS ; i++){
-
-
+		// if (i == 5) {
+		// 	int j;
+		// 	for (j = 0; j < 100; j++) {
+		// 		HAW_LAYER *LAYER = &net->LAYERS[net->FOOTPRINT];
+		// 		LAYER->FOOTPRINT = 0;
+		// 		LAYER->fun(LAYER);
+		// 	}
+		// 	net->FOOTPRINT++;
+		// 	continue;
+		// }
 		HAW_LAYER *LAYER = &net->LAYERS[net->FOOTPRINT];
 		HAW_LAYER *NEXT_LAYER = &net->LAYERS[(net->FOOTPRINT+1) % (net->TOTAL_LAYERS)];
 

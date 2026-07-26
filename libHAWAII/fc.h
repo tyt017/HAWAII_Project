@@ -39,14 +39,17 @@ void HAW_FC(HAW_LAYER* LAYER){
 		DMA0CTL |= DMAEN__ENABLE + DMAREQ + DMAIE;
 		__bis_SR_register(GIE+LPM0_bits);
 
-	    leaParams->input2 = MSP_LEA_CONVERT_ADDRESS(LEA_BUFFER2_Ptr);
-	    leaParams->output = MSP_LEA_CONVERT_ADDRESS(LEA_BUFFER2_Ptr+length);
-	    leaParams->vectorSize = length;
+		// int i = 0;
+		// for(i = 0; i < 3000; i++) {
+		leaParams->input2 = MSP_LEA_CONVERT_ADDRESS(LEA_BUFFER2_Ptr);
+		leaParams->output = MSP_LEA_CONVERT_ADDRESS(LEA_BUFFER2_Ptr+length);
+		leaParams->vectorSize = length;
 
-	    LEAPMS0 = MSP_LEA_CONVERT_ADDRESS(LEA_BUFFER_Ptr);
-	    LEAPMS1 = MSP_LEA_CONVERT_ADDRESS(leaParams);
+		LEAPMS0 = MSP_LEA_CONVERT_ADDRESS(LEA_BUFFER_Ptr);
+		LEAPMS1 = MSP_LEA_CONVERT_ADDRESS(leaParams);
 
-	    msp_lea_invokeCommand(LEACMD__MAC);
+		msp_lea_invokeCommand(LEACMD__MAC);
+		// }
 
 	    _q15 tmp = *(LEA_BUFFER2_Ptr+length) + *(BIAS_Ptr + c );
 	    //Activation

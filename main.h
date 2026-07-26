@@ -18,7 +18,7 @@ volatile uint32_t cycleCount;
 
 int boardSetup(){
     WDTCTL = WDTPW + WDTHOLD;    /* disable watchdog timer  */
-    PM5CTL0 &= ~LOCKLPM5;       // Disable the GPIO power-on default high-impedance mode
+    // PM5CTL0 &= ~LOCKLPM5;       // Disable the GPIO power-on default high-impedance mode
 
     P1DIR=0xff;P1OUT=0x00;
     P2DIR=0xff;P2OUT=0x00;
@@ -61,7 +61,7 @@ int boardSetup(){
     CSCTL3 = DIVA__1 | DIVS__1 | DIVM__1;   // Set all dividers to 1 for 16MHz operation
     CSCTL0_H = 0;
 
-    PMM_unlockLPM5();
+    // PMM_unlockLPM5();
     _enable_interrupt();
     return 0;
 };

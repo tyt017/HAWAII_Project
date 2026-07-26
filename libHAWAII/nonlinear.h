@@ -73,10 +73,7 @@ void HAW_POOL(HAW_LAYER* LAYER){
 						_q15 t = D_IN_Ptr[c * D_IN->H*D_IN->W + (h * ks_h + k1)*D_IN->W  + w * ks_w + k2  ];
 						max = max > t ? max : t;
 					}}
-					*(D_OUT_Ptr +
-					  c * D_OUT->H * D_OUT->W +
-					  h * D_OUT->W +
-					  w) = max;
+					*(D_OUT_Ptr + c * D_OUT->H * D_OUT->W + h * D_OUT->W + w) = max;
 					LAYER->FOOTPRINT++;
 				}w=0;
 			}h=0;
